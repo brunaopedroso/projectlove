@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para a Minha Gata</title>
+    <style>
+        /* CSS Variables for colors */
+        :root {
+            --primary-bg: rgba(0, 0, 0, 0.5); /* Overlay for images */
+            --text-color: #ffffff; /* White text */
+            --final-bg: #000000; /* Wine dark color for final section */
+            --font-title: 'Playfair Display', serif; /* Serif for titles */
+            --font-body: 'Nunito', sans-serif; /* Sans-serif for body */
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Scroll Snap Container */
+        .container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+        }
+
+        /* Sections */
+        .section {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            scroll-snap-align: start;
+            padding-bottom: 5vh;
+        }
+
+        /* Background for image sections */
+        .section.bg-image {
+            background: #aa0404; /* Dark red background */
+        }
+
+        .section .floating-image {
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 450px;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .section .content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            line-height: 1.8;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            font-weight: 400;
+        }
+
+        .intro-section p {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .bg-image .content {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .bg-image h1 {
+            font-size: 4rem;
+        }
+
+        .bg-image p {
+            font-size: 2rem;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            background: #000000; /* Solid black background */
+            align-items: center; /* Center the content */
+            padding-bottom: 0; /* Override for centering */
+        }
+
+        .intro-section .content {
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Final Section */
+        .final-section {
+            background: #000000; /* Same as intro section */
+            align-items: center; /* Center the content */
+            padding-bottom: 0; /* Override for centering */
+        }
+
+        .final-section .content {
+            animation: fadeIn 3s ease-in-out; /* Same fade-in as intro */
+        }
+
+        .final-section::before {
+            display: none; /* No overlay for final section */
+        }
+
+        /* Date Header */
+        .date-header {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--text-color);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-family: var(--font-body);
+            text-align: center;
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .music-player:hover {
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .music-player svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--text-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            p {
+                font-size: 1rem;
+            }
+            .music-player {
+                width: 40px;
+                height: 40px;
+            }
+            .music-player svg {
+                width: 20px;
+                height: 20px;
+            }
+            .floating-image {
+                width: 200px;
+                height: 300px;
+                top: 10%;
+                right: 5%;
+            }
+        }
+    </style>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Music Player -->
+    <div class="music-player" id="musicPlayer">
+        <svg id="playIcon" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+        </svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" style="display: none;">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+        </svg>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="audio" loop autoplay>
+        <source src="soundtheme/claudinho-brasil-livre-pra-voar.org.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <!-- Container for Sections -->
+    <div class="container">
+        <!-- Section 1: New Intro -->
+        <section class="section intro-section">
+            <div class="date-header" id="dateHeader1"></div>
+            <div class="content">
+                <h1>Longe de ser perfeito e cheio de tropeços pelo caminho, encontrei em você o motivo para querer evoluir. Talvez eu ainda cometa erros, mas o meu desejo de te fazer feliz e de fazer o nosso amor florescer é o que me guia. Estou disposto a aprender, a mudar e a crescer, contanto que seja de mãos dadas com você.</h1>
+            </div>
+        </section>
+
+        <!-- Section 2: Photo 1 -->
+        <section class="section bg-image">
+            <div class="date-header" id="dateHeader2"></div>
+            <img class="floating-image" src="photos/photo1.jpeg" alt="Photo 1">
+            <div class="content">
+                <h2>Dizem que uma imagem vale mais que mil palavras, mas nem a tecnologia mais avançada consegue traduzir o que eu sinto por você. Enquanto a gente não preenche um álbum com fotos 'reais', deixo aqui o registro do que meu coração já sabe: nosso encaixe é perfeito em qualquer realidade.</h2>
+            </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="section bg-image">
+            <div class="date-header" id="dateHeader3"></div>
+            <img class="floating-image" src="photos/photo2.jpeg" alt="Photo 2">
+            <div class="content">
+                <h2>Ver esse sorriso e ter você ao meu lado — mesmo que por enquanto seja em pixels — é o que ilumina os meus dias. Você é a minha gata, minha parceira e a pessoa que eu escolhi para transformar cada sonho em rotina. Mal posso esperar para tirar a nossa primeira foto oficial.</h2>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="section bg-image">
+            <div class="date-header" id="dateHeader4"></div>
+            <img class="floating-image" src="photos/photo3.jpeg" alt="Photo 3">
+            <div class="content">
+                <h2>Se na 'teoria' a gente já combina tanto assim, imagina quando o nosso mundo real se encontrar de vez? Essas fotos são apenas um spoiler do que o nosso futuro reserva: muitos abraços, olhares cúmplices e uma história de amor que nenhuma inteligência artificial seria capaz de inventar.</h2>
+            </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="section bg-image">
+            <div class="date-header" id="dateHeader5"></div>
+            <img class="floating-image" src="photos/photo4.jpeg" alt="Photo 4">
+            <div class="content">
+                <h2>O brilho no seu olhar e o jeito que a gente se completa... essas imagens capturam exatamente a energia que eu sinto quando falo com você. A tecnologia criou a moldura, mas é o nosso sentimento que dá cor e vida para cada um desses momentos.</h2>
+            </div>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="section bg-image">
+            <div class="date-header" id="dateHeader6"></div>
+            <img class="floating-image" src="photos/photo5.jpeg" alt="Photo 5">
+            <div class="content">
+                <h2>Não importa o cenário ou o fundo da foto; o que importa é que, onde quer que você esteja, é para lá que o meu coração aponta. Esse site é um pedacinho da nossa história que está só começando a ser escrita. Te amo, hoje e em todas as versões!</h2>
+            </div>
+        </section>
+
+        <!-- Section 6: Final Message -->
+        <section class="section final-section">
+            <div class="date-header" id="dateHeader7"></div>
+            <div class="content">
+                <h3>E assim, entre pixels e promessas, construímos o nosso início. Que este site seja apenas o prólogo da nossa história real, que será muito mais bonita do que qualquer imagem gerada por computador. Eu te adoro, hoje, amanhã e em todas as realidades.</h3>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Music Player Functionality
+        const musicPlayer = document.getElementById('musicPlayer');
+        const audio = document.getElementById('audio');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+
+        musicPlayer.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playIcon.style.display = 'none';
+                pauseIcon.style.display = 'block';
+            } else {
+                audio.pause();
+                playIcon.style.display = 'block';
+                pauseIcon.style.display = 'none';
+            }
+        });
+
+        // Draggable Images Functionality
+        const images = document.querySelectorAll('.floating-image');
+        let isDragging = false;
+        let currentImage = null;
+        let offsetX, offsetY;
+
+        images.forEach(img => {
+            // Mouse events for desktop
+            img.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                currentImage = img;
+                offsetX = e.clientX - img.offsetLeft;
+                offsetY = e.clientY - img.offsetTop;
+                img.style.cursor = 'grabbing';
+                e.preventDefault();
+            });
+
+            // Touch events for mobile
+            img.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                currentImage = img;
+                const touch = e.touches[0];
+                offsetX = touch.clientX - img.offsetLeft;
+                offsetY = touch.clientY - img.offsetTop;
+                e.preventDefault();
+            });
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging && currentImage) {
+                const section = currentImage.closest('.section');
+                const sectionRect = section.getBoundingClientRect();
+                let newLeft = e.clientX - offsetX;
+                let newTop = e.clientY - offsetY;
+
+                // Constrain within section
+                newLeft = Math.max(0, Math.min(newLeft, sectionRect.width - currentImage.offsetWidth));
+                newTop = Math.max(0, Math.min(newTop, sectionRect.height - currentImage.offsetHeight));
+
+                currentImage.style.left = newLeft + 'px';
+                currentImage.style.top = newTop + 'px';
+                currentImage.style.position = 'absolute';
+            }
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            if (isDragging && currentImage) {
+                const touch = e.touches[0];
+                const section = currentImage.closest('.section');
+                const sectionRect = section.getBoundingClientRect();
+                let newLeft = touch.clientX - offsetX;
+                let newTop = touch.clientY - offsetY;
+
+                // Constrain within section
+                newLeft = Math.max(0, Math.min(newLeft, sectionRect.width - currentImage.offsetWidth));
+                newTop = Math.max(0, Math.min(newTop, sectionRect.height - currentImage.offsetHeight));
+
+                currentImage.style.left = newLeft + 'px';
+                currentImage.style.top = newTop + 'px';
+                currentImage.style.position = 'absolute';
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (isDragging && currentImage) {
+                isDragging = false;
+                currentImage.style.cursor = 'grab';
+                currentImage = null;
+            }
+        });
+
+        document.addEventListener('touchend', () => {
+            if (isDragging && currentImage) {
+                isDragging = false;
+                currentImage = null;
+            }
+        });
+
+        // Date and Time Elapsed Functionality
+        function updateDateHeaders() {
+            const now = new Date();
+            const targetDate = new Date('2026-01-07T14:30:00');
+
+            const diff = targetDate - now;
+
+            const years = Math.floor(Math.abs(diff) / (1000 * 60 * 60 * 24 * 365));
+            const months = Math.floor((Math.abs(diff) % (1000 * 60 * 60 * 24 * 365)) / (1000 * 60 * 60 * 24 * 30));
+            const days = Math.floor((Math.abs(diff) % (1000 * 60 * 60 * 24 * 30)) / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((Math.abs(diff) % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((Math.abs(diff) % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((Math.abs(diff) % (1000 * 60)) / 1000);
+
+            const timeString = `${years} anos, ${months} meses, ${days} dias, ${hours} horas, ${minutes} minutos, ${seconds} segundos`;
+
+            const currentDateString = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR');
+
+            const elapsedString = diff > 0 ? `Faltam ${timeString}` : `Há ${timeString}`;
+
+            for (let i = 1; i <= 7; i++) {
+                const header = document.getElementById(`dateHeader${i}`);
+                if (header) {
+                    header.innerHTML = `Timer do tempo que estamos juntos<br>${elapsedString}`;
+                }
+            }
+        }
+
+        updateDateHeaders();
+        setInterval(updateDateHeaders, 1000);
+    </script>
+</body>
+</html>
